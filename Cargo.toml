@@ -1,0 +1,22 @@
+[package]
+name = "bevy_cluster_asset"
+version = "0.1.0"
+edition = "2024"
+description = "Stanford bunny baked into bevy_solari's .cluster_mesh format, plus the bake CLI"
+publish = false
+
+[dependencies]
+# Points at the slyedoc/bevy `solari-pt` branch, which adds the
+# `bevy_solari::cluster` module + `cluster_processor` feature.
+# Flip to upstream once that work lands.
+bevy = { git = "https://github.com/slyedoc/bevy.git", branch = "solari-pt", default-features = false, features = [
+  "bevy_solari",
+  "cluster_processor",
+  "zstd_rust",
+] }
+clap = { version = "4", features = ["derive"] }
+gltf = { version = "1.4", default-features = false, features = [
+  "import",
+  "utils",
+  "names",
+] }
