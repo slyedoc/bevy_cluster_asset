@@ -26,30 +26,6 @@ cargo run --release -- <input.glb> <output.cluster_mesh>
 cargo run --release -- assets/fox.glb assets/fox.cluster_mesh --skinned
 ```
 
-Flags:
-
-| Flag         | Default | Description                                                                |
-|--------------|---------|----------------------------------------------------------------------------|
-| `--scale`    | `1.0`   | Uniform scale applied to source positions before baking.                   |
-| `--skinned`  | off     | Bake `JOINTS_0` + `WEIGHTS_0` + per-cluster bloat AABBs from the rig.      |
-
-The CLI uses `bevy::solari::cluster::ClusterMesh::from_mesh` (gated behind the `cluster_processor` cargo feature, which pulls in `meshopt`). Tangents are auto-generated via mikktspace when the source mesh lacks them; normals are flat-shaded if missing.
-
-## Bake stats — bunny
-
-```text
-2319 clusters across 269 groups, 8 LOD levels, 188488 vertices, animated=false
-```
-
-| File                       | Size  |
-|----------------------------|-------|
-| `assets/bunny.glb`         | 4 MB  |
-| `assets/bunny.cluster_mesh`| 9 MB  |
-
-## LFS
-
-`.glb`, `.gltf`, `.bin`, `.cluster_mesh`, `.ktx2`, `.hdr` are tracked through Git LFS — clone with LFS enabled or `git lfs pull` after cloning.
-
 ## Attribution
 
 Stanford bunny — courtesy of the [Stanford 3D Scanning Repository](https://graphics.stanford.edu/data/3Dscanrep/).
